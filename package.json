@@ -1,0 +1,14 @@
+{
+  "name": "sound-transmission",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Send text between devices over near-ultrasound, in the browser. Static site on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/sim.js && node test/markdown.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

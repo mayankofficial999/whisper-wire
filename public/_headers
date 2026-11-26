@@ -1,0 +1,8 @@
+# 'unsafe-eval' is required: ggwave's Emscripten embind bindings build their JS glue with new Function().
+# Without it the audio engine fails to load (verified in Chrome). Everything else is locked to 'self'.
+/*
+  Permissions-Policy: microphone=(self), camera=(), geolocation=()
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'

@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whisper-wire",
+  "compatibility_date": "2026-11-01",
+  // Static-assets-only Worker: everything is served from ./public, so there is no server code.
+  "assets": {
+    "directory": "./public"
+  }
+}

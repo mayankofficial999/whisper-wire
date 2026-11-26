@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<title>Sound Transmission</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h3M12 10v12M17 6v20M22 11v10M26 16h0' stroke='%232f6fdb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sound Transmission</h1>
+    <span class="tag">ultrasound · UTF-8</span>
+  </header>
+
+  <div class="box" id="box">
+    <textarea id="editor" placeholder="Type or paste text to send. Markdown works too." autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+    <div id="view" class="md" tabindex="0" hidden></div>
+    <button id="copy" class="copy" type="button" aria-label="Copy text">Copy</button>
+  </div>
+
+  <div class="status">
+    <div id="status" aria-live="polite">Ready</div>
+    <div id="timing" class="timing"></div>
+  </div>
+  <div class="meter" id="meter" hidden><span id="meter-fill"></span></div>
+
+  <div class="actions">
+    <button id="send" class="btn primary" type="button" disabled>Send</button>
+    <button id="recv" class="btn" type="button" disabled>Receive</button>
+  </div>
+</main>
+
+<script src="vendor/ggwave.js"></script>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
