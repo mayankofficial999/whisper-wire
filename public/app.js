@@ -71,8 +71,16 @@
   function bytes(n) { return n < 1024 ? n + ' B' : (n / 1024).toFixed(1) + ' KB'; }
 
   // =================================================================== audio
+  // Always run audio at 48 kHz. By default an AudioContext follows the output device, which on some
+  // Macs is 44.1 kHz; the mic (48 kHz) is then resampled to 44.1 kHz, and ggwave v0.4.0 can't
+  // reliably decode 44.1 kHz input (its internal resampling smears the tones). At 48 kHz the mic
+  // needs no resampling and the browser converts playback for the output device itself.
+  var RATE = 48000;
   function audio() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!ctx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      try { ctx = new Ctx({ sampleRate: RATE }); } catch (e) { ctx = new Ctx(); }
+    }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
@@ -251,7 +259,9 @@
 
   function attachTap(c) {
     var onBlock = function (f32) {
+      var t0 = performance.now();
       var r = gg.decode(instances().rx, new Int8Array(f32.buffer, f32.byteOffset, f32.byteLength));
+      if (window.__stDebug) window.__stDebug.block(f32, performance.now() - t0, !!(r && r.length));
       if (r && r.length) onFrame(new TextDecoder().decode(new Uint8Array(r)));
     };
     if (c.audioWorklet && window.AudioWorkletNode) {
@@ -375,7 +385,15 @@
 
   if (!window.isSecureContext) status('Open this page over HTTPS to use the microphone', 'err');
 
+  // Hidden diagnostics: add ?debug to the URL.
+  if (/[?&]debug\b/.test((window.location && window.location.search) || '')) {
+    var dbg = document.createElement('script');
+    dbg.src = 'debug.js';
+    document.body.appendChild(dbg);
+  }
+
   // Test hook for test/sim.js (Node). Harmless in the browser.
   window.__st = { toFrames: toFrames, onFrame: onFrame, encodeFrame: encodeFrame, instances: instances,
-                  airtime: airtime, module: function () { return gg; }, partial: partial, editor: editor };
+                  airtime: airtime, module: function () { return gg; }, partial: partial, editor: editor,
+                  state: function () { return { listening: listening, ctx: ctx }; }, BAND: BAND };
 })();
